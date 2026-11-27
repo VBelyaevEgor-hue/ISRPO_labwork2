@@ -150,6 +150,27 @@ print(f"Периметр треугольника: {perimeter(3, 4, 5)}")
 * `test/test_square.py` — класс `SquareTestCase` (тесты для `src/square.py`)
 * `test/test_triangle.py` — класс `TriangleTestCase` (тесты для `src/triangle.py`)
 
+## Область тестирования
+
+В область тестирования входят все 4 модуля фигур в `src/` и все 8 публичных функций:
+
+| Модуль | Тестируемые функции | Тестовый модуль | Тестовый класс |
+| :--- | :--- | :--- | :--- |
+| `src/circle.py` | `area(r)`, `perimeter(r)` | `test/test_circle.py` | `CircleTestCase` |
+| `src/rectangle.py` | `area(a, b)`, `perimeter(a, b)` | `test/test_rectangle.py` | `RectangleTestCase` |
+| `src/square.py` | `area(a)`, `perimeter(a)` | `test/test_square.py` | `SquareTestCase` |
+| `src/triangle.py` | `area(a, h)`, `perimeter(a, b, c)` | `test/test_triangle.py` | `TriangleTestCase` |
+
+### 7.3. Перечень выявленных дефектов
+
+| ID | Модуль / функция | Описание дефекта | Пример вызова | Ожидаемый результат | Фактический результат |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `BUG-01` | Все 4 модуля (`area`, `perimeter`) | Отсутствует проверка на отрицательные размеры фигур | `circle.area(-5)`, `rectangle.area(-4, 6)`, `square.perimeter(-5)`, `triangle.area(-6, 4)` | Исключение `ValueError` | Возвращается числовой результат (в т. ч. отрицательная площадь/периметр) |
+| `BUG-02` | `triangle.perimeter(a, b, c)` | Отсутствует проверка неравенства треугольника ($a + b > c$) | `triangle.perimeter(1, 2, 10)` | Исключение `ValueError` | Возвращается `13` |
+| `BUG-03` | `rectangle.area`, `rectangle.perimeter`, `square.perimeter`, `triangle.perimeter` | Отсутствует проверка типа аргументов: строки обрабатываются операциями повторения и конкатенации | `rectangle.area('a', 3)`, `rectangle.perimeter('4', '6')`, `square.perimeter('5')`, `triangle.perimeter('3', '4', '5')` | Исключение `TypeError` | Возвращаются строки `'aaa'`, `'4646'`, `'5555'`, `'345'` |
+
+
+
 **Команда для запуска всех тестов из корня репозитория:**
 ```bash
 python -m unittest discover -v
