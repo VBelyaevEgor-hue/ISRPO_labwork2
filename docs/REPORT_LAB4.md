@@ -16,35 +16,35 @@
 
 ## 2. Описание тестируемого продукта
 
-Тестируемый продукт — библиотека `geometric_lib` на языке Python (проверена в среде `Python 3.12.10`), предназначенная для расчёта площади (`area`) и периметра (`perimeter`) четырёх геометрических фигур:
+Тестируемый продукт — библиотека `geometric_lib` на языке Python (проверена в среде `Python 3.12.10`), размещённая в каталоге `src/` и предназначенная для расчёта площади (`area`) и периметра (`perimeter`) четырёх геометрических фигур:
 
-* **`circle.py`**
+* **`src/circle.py`**
   * `area(r)` — вычисляет площадь круга по формуле $\pi r^2$.
   * `perimeter(r)` — вычисляет длину окружности по формуле $2\pi r$.
-* **`rectangle.py`**
+* **`src/rectangle.py`**
   * `area(a, b)` — вычисляет площадь прямоугольника по формуле $a \cdot b$.
   * `perimeter(a, b)` — вычисляет периметр прямоугольника по формуле $2(a + b)$.
-* **`square.py`**
+* **`src/square.py`**
   * `area(a)` — вычисляет площадь квадрата по формуле $a^2$.
   * `perimeter(a)` — вычисляет периметр квадрата по формуле $4a$.
-* **`triangle.py`**
+* **`src/triangle.py`**
   * `area(a, h)` — вычисляет площадь треугольника по основанию и высоте по формуле $\frac{a \cdot h}{2}$.
   * `perimeter(a, b, c)` — вычисляет периметр треугольника по трём сторонам по формуле $a + b + c$.
 
-**Ограничение среды разработки (условие лабораторной работы):** исходный код файлов `circle.py`, `rectangle.py`, `square.py`, `triangle.py` в ходе тестирования изменять запрещено; тестирование выполняется по методу «чёрного ящика».
+**Ограничение среды разработки (условие лабораторной работы):** исходный код файлов `src/circle.py`, `src/rectangle.py`, `src/square.py`, `src/triangle.py` в ходе тестирования изменять запрещено; тестирование выполняется по методу «чёрного ящика».
 
 ---
 
 ## 3. Область тестирования
 
-В область тестирования входят все 4 модуля фигур и все 8 публичных функций:
+В область тестирования входят все 4 модуля фигур в `src/` и все 8 публичных функций:
 
 | Модуль | Тестируемые функции | Тестовый модуль | Тестовый класс |
 | :--- | :--- | :--- | :--- |
-| `circle.py` | `area(r)`, `perimeter(r)` | `test_circle.py` | `CircleTestCase` |
-| `rectangle.py` | `area(a, b)`, `perimeter(a, b)` | `test_rectangle.py` | `RectangleTestCase` |
-| `square.py` | `area(a)`, `perimeter(a)` | `test_square.py` | `SquareTestCase` |
-| `triangle.py` | `area(a, h)`, `perimeter(a, b, c)` | `test_triangle.py` | `TriangleTestCase` |
+| `src/circle.py` | `area(r)`, `perimeter(r)` | `test/test_circle.py` | `CircleTestCase` |
+| `src/rectangle.py` | `area(a, b)`, `perimeter(a, b)` | `test/test_rectangle.py` | `RectangleTestCase` |
+| `src/square.py` | `area(a)`, `perimeter(a)` | `test/test_square.py` | `SquareTestCase` |
+| `src/triangle.py` | `area(a, h)`, `perimeter(a, b, c)` | `test/test_triangle.py` | `TriangleTestCase` |
 
 **Вне области тестирования:** производительность под нагрузкой, многопоточность, графический интерфейс и сетевое взаимодействие (в библиотеке отсутствуют).
 
@@ -59,7 +59,7 @@
    * предварительный ручной расчёт математически ожидаемых результатов;
    * поочерёдный запуск функций, сравнение фактического результата с ожидаемым и фиксация в протоколе.
 2. **Автоматизированное модульное тестирование (`unittest`):**
-   * организация тестов в виде отдельных модулей (`test_circle.py`, `test_rectangle.py`, `test_square.py`, `test_triangle.py`) с классами, унаследованными от `unittest.TestCase`, и методами с префиксом `test_`;
+   * организация тестов в каталоге `test/` в виде отдельных модулей (`test/test_circle.py`, `test/test_rectangle.py`, `test/test_square.py`, `test/test_triangle.py`) с классами, унаследованными от `unittest.TestCase`, и методами с префиксом `test_`;
    * проверка результатов с помощью методов `self.assertEqual`, `self.assertAlmostEqual` (для вещественных вычислений с `math.pi` и делением) и `self.assertRaises`;
    * покрытие следующих категорий проверок:
      * **позитивные тесты** (положительные целые и дробные числа);
@@ -71,7 +71,7 @@
 ## 5. Критерии приемки
 
 1. **Покрытие кода тестами:** автоматическими unit-тестами покрыты обе функции (`area`, `perimeter`) для всех четырёх фигур.
-2. **Неприкосновенность исходного кода:** файлы `circle.py`, `rectangle.py`, `square.py`, `triangle.py` не имеют изменений относительно исходной ревизии `21c478b`.
+2. **Неприкосновенность исходного кода:** содержимое файлов `src/circle.py`, `src/rectangle.py`, `src/square.py`, `src/triangle.py` не имеет изменений относительно исходной ревизии `21c478b`.
 3. **Функциональная корректность (основной сценарий):** 100% тестов на корректных положительных целых, вещественных и нулевых входных данных проходят со статусом `ok`.
 4. **Прозрачность дефектов:** все проваленные проверки на некорректных входных данных документированы с указанием причины и воспроизводимого примера.
 
@@ -142,15 +142,15 @@
 
 ### 7.2. Результаты автоматизированного тестирования (`unittest`)
 
-Сводная статистика по запуску каждого модуля и общего набора:
+Сводная статистика по запуску каждого модуля и общего набора из корня репозитория:
 
 | Команда запуска | Всего тестов | Успешно (`ok`) | Провалено (`FAIL`) | Время |
 | :--- | :---: | :---: | :---: | :---: |
-| `python -m unittest test_circle.py -v` | 10 | 8 | 2 | 0.002s |
-| `python -m unittest test_rectangle.py -v` | 11 | 7 | 4 | 0.003s |
-| `python -m unittest test_square.py -v` | 10 | 7 | 3 | 0.003s |
-| `python -m unittest test_triangle.py -v` | 11 | 7 | 4 | 0.003s |
-| `python -m unittest discover -v` | **42** | **29** | **13** | **0.010s** |
+| `python -m unittest test/test_circle.py -v` | 10 | 8 | 2 | 0.002s |
+| `python -m unittest test/test_rectangle.py -v` | 11 | 7 | 4 | 0.003s |
+| `python -m unittest test/test_square.py -v` | 10 | 7 | 3 | 0.002s |
+| `python -m unittest test/test_triangle.py -v` | 11 | 7 | 4 | 0.003s |
+| `python -m unittest discover -v` | **42** | **29** | **13** | **0.007s** |
 
 Метрики качества по `unittest`:
 * Общая доля успешных тестов (`Pass Rate`): **29 / 42 (69.0%)**.
@@ -160,17 +160,17 @@
 Фрагмент консольного вывода `python -m unittest discover -v`:
 
 ```text
-test_area_float (test_circle.CircleTestCase.test_area_float) ... ok
-test_area_invalid_type (test_circle.CircleTestCase.test_area_invalid_type) ... ok
-test_area_negative_raises (test_circle.CircleTestCase.test_area_negative_raises) ... FAIL
+test_area_float (test.test_circle.CircleTestCase.test_area_float) ... ok
+test_area_invalid_type (test.test_circle.CircleTestCase.test_area_invalid_type) ... ok
+test_area_negative_raises (test.test_circle.CircleTestCase.test_area_negative_raises) ... FAIL
 ...
-test_perimeter_invalid_triangle_raises (test_triangle.TriangleTestCase.test_perimeter_invalid_triangle_raises) ... FAIL
-test_perimeter_invalid_type (test_triangle.TriangleTestCase.test_perimeter_invalid_type) ... FAIL
-test_perimeter_negative_raises (test_triangle.TriangleTestCase.test_perimeter_negative_raises) ... FAIL
-test_perimeter_positive (test_triangle.TriangleTestCase.test_perimeter_positive) ... ok
-test_perimeter_zero (test_triangle.TriangleTestCase.test_perimeter_zero) ... ok
+test_perimeter_invalid_triangle_raises (test.test_triangle.TriangleTestCase.test_perimeter_invalid_triangle_raises) ... FAIL
+test_perimeter_invalid_type (test.test_triangle.TriangleTestCase.test_perimeter_invalid_type) ... FAIL
+test_perimeter_negative_raises (test.test_triangle.TriangleTestCase.test_perimeter_negative_raises) ... FAIL
+test_perimeter_positive (test.test_triangle.TriangleTestCase.test_perimeter_positive) ... ok
+test_perimeter_zero (test.test_triangle.TriangleTestCase.test_perimeter_zero) ... ok
 ----------------------------------------------------------------------
-Ran 42 tests in 0.010s
+Ran 42 tests in 0.007s
 
 FAILED (failures=13)
 ```

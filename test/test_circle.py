@@ -1,7 +1,7 @@
 import math
 import unittest
 
-import circle
+from src import circle
 
 
 class CircleTestCase(unittest.TestCase):

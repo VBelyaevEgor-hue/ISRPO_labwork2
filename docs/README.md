@@ -143,26 +143,29 @@ print(f"Периметр треугольника: {perimeter(3, 4, 5)}")
 
 ## Тестирование (Unit-тесты)
 
-Для проверки корректности работы всех четырёх геометрических фигур (без изменения исходного кода `circle.py`, `rectangle.py`, `square.py`, `triangle.py`) добавлены модульные тесты на базе `unittest`:
+Исходный код геометрических фигур размещён в каталоге `src/`, а модульные тесты на базе `unittest` — в каталоге `test/` (без изменения кода самих функций):
 
-* `test_circle.py` — класс `CircleTestCase`
-* `test_rectangle.py` — класс `RectangleTestCase`
-* `test_square.py` — класс `SquareTestCase`
-* `test_triangle.py` — класс `TriangleTestCase`
+* `test/test_circle.py` — класс `CircleTestCase` (тесты для `src/circle.py`)
+* `test/test_rectangle.py` — класс `RectangleTestCase` (тесты для `src/rectangle.py`)
+* `test/test_square.py` — класс `SquareTestCase` (тесты для `src/square.py`)
+* `test/test_triangle.py` — класс `TriangleTestCase` (тесты для `src/triangle.py`)
 
-**Команда для запуска всех тестов:**
+**Команда для запуска всех тестов из корня репозитория:**
 ```bash
 python -m unittest discover -v
 ```
 
 **Запуск тестов для отдельной фигуры (на примере прямоугольника):**
 ```bash
-python -m unittest test_rectangle.py -v
+python -m unittest test/test_rectangle.py -v
 ```
 
 Подробный план тестирования, протокол ручного тестирования, результаты прогона `unittest` и выводы оформлены в документе [`docs/REPORT_LAB4.md`](REPORT_LAB4.md).
 
 ## История изменения проекта с хешами комитов
+
+* **Хеш:** `e14beb2`
+  * **Описание:** Добавлен отчёт по ЛР №4 (`docs/REPORT_LAB4.md`) и обновлена документация в `docs/README.md`
 
 * **Хеш:** `84e862d`
   * **Описание:** Добавлены unit-тесты для всех четырёх фигур (`test_circle.py`, `test_rectangle.py`, `test_square.py`, `test_triangle.py`)

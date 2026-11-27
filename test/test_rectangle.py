@@ -1,6 +1,6 @@
 import unittest
 
-import rectangle
+from src import rectangle
 
 
 class RectangleTestCase(unittest.TestCase):

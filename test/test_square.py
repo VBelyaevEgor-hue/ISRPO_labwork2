@@ -1,6 +1,6 @@
 import unittest
 
-import square
+from src import square
 
 
 class SquareTestCase(unittest.TestCase):

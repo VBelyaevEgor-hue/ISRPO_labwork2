@@ -1,6 +1,6 @@
 import unittest
 
-import triangle
+from src import triangle
 
 
 class TriangleTestCase(unittest.TestCase):
