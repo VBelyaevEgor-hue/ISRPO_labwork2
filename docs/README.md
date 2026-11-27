@@ -141,7 +141,34 @@ def perimeter(a, b, c):
 print(f"Периметр треугольника: {perimeter(3, 4, 5)}")
 ```
 
+## Тестирование (Unit-тесты)
+
+Для проверки корректности работы всех четырёх геометрических фигур (без изменения исходного кода `circle.py`, `rectangle.py`, `square.py`, `triangle.py`) добавлены модульные тесты на базе `unittest`:
+
+* `test_circle.py` — класс `CircleTestCase`
+* `test_rectangle.py` — класс `RectangleTestCase`
+* `test_square.py` — класс `SquareTestCase`
+* `test_triangle.py` — класс `TriangleTestCase`
+
+**Команда для запуска всех тестов:**
+```bash
+python -m unittest discover -v
+```
+
+**Запуск тестов для отдельной фигуры (на примере прямоугольника):**
+```bash
+python -m unittest test_rectangle.py -v
+```
+
+Подробный план тестирования, протокол ручного тестирования, результаты прогона `unittest` и выводы оформлены в документе [`docs/REPORT_LAB4.md`](REPORT_LAB4.md).
+
 ## История изменения проекта с хешами комитов
+
+* **Хеш:** `84e862d`
+  * **Описание:** Добавлены unit-тесты для всех четырёх фигур (`test_circle.py`, `test_rectangle.py`, `test_square.py`, `test_triangle.py`)
+
+* **Хеш:** `21c478b`
+  * **Описание:** Исправлены комментарии к функциям в `circle.py`, `rectangle.py`, `square.py`, `triangle.py`
 
 * **Хеш:** `d520c10`
   * **Описание:** Добавлены комментарии к каждой функции
