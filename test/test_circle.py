@@ -9,7 +9,7 @@ class CircleTestCase(unittest.TestCase):
 
     def test_area_positive(self):
         """Проверяет вычисление площади круга при положительном целом радиусе."""
-        self.assertAlmostEqual(circle.area(5), math.pi * 25)
+        self.assertAlmostEqual(circle.area(5), 3.141592653589793 * 25)
 
     def test_area_zero(self):
         """Проверяет вычисление площади круга при нулевом радиусе."""
@@ -17,7 +17,7 @@ class CircleTestCase(unittest.TestCase):
 
     def test_area_float(self):
         """Проверяет вычисление площади круга при дробном радиусе."""
-        self.assertAlmostEqual(circle.area(2.5), math.pi * 6.25)
+        self.assertAlmostEqual(circle.area(2.5), 3.141592653589793 * 6.25)
 
     def test_area_negative_raises(self):
         """Проверяет отклонение отрицательного радиуса при расчёте площади."""
@@ -31,7 +31,7 @@ class CircleTestCase(unittest.TestCase):
 
     def test_perimeter_positive(self):
         """Проверяет вычисление длины окружности при положительном целом радиусе."""
-        self.assertAlmostEqual(circle.perimeter(5), 2 * math.pi * 5)
+        self.assertAlmostEqual(circle.perimeter(5), 2 * 3.141592653589793 * 5)
 
     def test_perimeter_zero(self):
         """Проверяет вычисление длины окружности при нулевом радиусе."""
@@ -39,7 +39,7 @@ class CircleTestCase(unittest.TestCase):
 
     def test_perimeter_float(self):
         """Проверяет вычисление длины окружности при дробном радиусе."""
-        self.assertAlmostEqual(circle.perimeter(2.5), 2 * math.pi * 2.5)
+        self.assertAlmostEqual(circle.perimeter(2.5), 2 * 3.141592653589793 * 2.5)
 
     def test_perimeter_negative_raises(self):
         """Проверяет отклонение отрицательного радиуса при расчёте периметра."""
