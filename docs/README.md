@@ -161,7 +161,7 @@ print(f"Периметр треугольника: {perimeter(3, 4, 5)}")
 | `src/square.py` | `area(a)`, `perimeter(a)` | `test/test_square.py` | `SquareTestCase` |
 | `src/triangle.py` | `area(a, h)`, `perimeter(a, b, c)` | `test/test_triangle.py` | `TriangleTestCase` |
 
-### 7.3. Перечень выявленных дефектов
+## Перечень выявленных дефектов
 
 | ID | Модуль / функция | Описание дефекта | Пример вызова | Ожидаемый результат | Фактический результат |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -180,8 +180,6 @@ python -m unittest discover -v
 ```bash
 python -m unittest test/test_rectangle.py -v
 ```
-
-Подробный план тестирования, протокол ручного тестирования, результаты прогона `unittest` и выводы оформлены в документе [`docs/REPORT_LAB4.md`](REPORT_LAB4.md).
 
 ## История изменения проекта с хешами комитов
 
